@@ -144,7 +144,12 @@
 
 @keyframes float-slow {
   0%, 100% { transform: translateY(0px) rotate(-3deg); }
-  50% { transform: translateY(-10px) rotate(1deg); }
+  50% { transform: translateY(-8px) rotate(3deg); }
+}
+
+@keyframes orbit-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .animate-marquee {
@@ -153,8 +158,16 @@
   animation: marquee-scroll 22s linear infinite;
 }
 
+.group\/marquee:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
 .animate-float {
-  animation: float-slow 6s ease-in-out infinite;
+  animation: float-slow 5.5s ease-in-out infinite;
+}
+
+.animate-orbit-slow {
+  animation: orbit-spin 28s linear infinite;
 }
 
 .dot-pattern {
@@ -188,7 +201,8 @@
     scroll-behavior: auto !important;
   }
   .animate-marquee,
-  .animate-float {
+  .animate-float,
+  .animate-orbit-slow {
     animation: none !important;
   }
   .tilt-card:hover {
