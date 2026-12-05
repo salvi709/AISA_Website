@@ -1,0 +1,767 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AISA — MMIT Lohegaon | Experimental Creative Tech</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="61569c0dae74f278===../../design-systems/aisa-experimental/tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#09090B',
+        'surface-container-low': '#111114',
+        'surface-container': '#18181C',
+        'surface-container-high': '#222228',
+        'on-surface': '#F2F0E9',
+        'on-surface-variant': '#A1A1AA',
+        'primary': '#B7FF4A',
+        'on-primary': '#09090B',
+        'secondary': '#9B72FF',
+        'on-secondary': '#09090B',
+        'tertiary': '#FF704D',
+        'on-tertiary': '#09090B',
+        'outline': '#3F3F46',
+        'outline-variant': '#27272A',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['120px', { lineHeight: '108px', letterSpacing: '-4px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg': ['72px', { lineHeight: '72px', letterSpacing: '-2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['52px', { lineHeight: '54px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.75px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '280ms',
+        'surface-enter': '500ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes float-slow {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-10px) rotate(1deg); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee-scroll 22s linear infinite;
+    }
+    .animate-float {
+      animation: float-slow 6s ease-in-out infinite;
+    }
+    .dot-pattern {
+      background-image: radial-gradient(rgba(242, 240, 233, 0.14) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+    .diag-stripes {
+      background-image: repeating-linear-gradient(-45deg, rgba(9, 9, 11, 0.08) 0px, rgba(9, 9, 11, 0.08) 2px, transparent 2px, transparent 10px);
+    }
+    .tilt-card {
+      transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), background-color 200ms ease, border-color 200ms ease;
+    }
+    .tilt-card:hover {
+      transform: translateY(-4px) rotate(-0.6deg);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      .animate-marquee, .animate-float { animation: none !important; }
+      .tilt-card:hover { transform: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary overflow-x-hidden">
+
+  <!-- MINIMAL FLOATING NAVIGATION -->
+  <header id="exp-navbar" class="fixed top-0 inset-x-0 z-50 bg-surface/95 border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-gutter-md">
+      <a href="#hero" class="flex items-center gap-gutter-sm group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDo6PEcYunJYfjT-oqfhY-cJRAtFmdmXLBF4WzYYjPO3B0kQpXrlNmanoRAOdaFrBac9HpW2KXgj-HXt-FYJIDKE1weVRnY-jlfvrn3ID7GQKTRdKAlbn257Dt8ZGUXHO5_bwHSAkCDVC3Y-xagKVa4Bjl-1_3bNnfFnA2fflZCbzKztiE5vhD2kjja-hMveQljvswEcUrdc6ZCqGvfM3rsa5h07ypQ4RBsXbuMlBKcpsigQPnl3fWsXis" alt="AISA Official Logo" class="w-9 h-9 rounded-full object-contain bg-on-surface p-0.5 border border-outline transition-transform duration-state-change group-hover:rotate-12" data-stitch-original-src="58c653488933dd9c===../../uploads/image-92dbdd.png">
+        <span class="font-display text-title-md text-on-surface tracking-tight">AISA<span class="text-primary">/</span>MMIT</span>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="#about" class="font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">ABOUT</a>
+        <a href="#explore" class="font-label text-label-md text-on-surface-variant hover:text-secondary transition-colors duration-state-change">EXPLORE</a>
+        <a href="#team" class="font-label text-label-md text-on-surface-variant hover:text-tertiary transition-colors duration-state-change">TEAM</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="#join" class="hidden sm:inline-flex items-center gap-gutter-xs px-4 py-2 bg-primary text-on-primary font-label text-label-md font-semibold hover:bg-tertiary transition-colors duration-state-change">
+          <span>JOIN AISA</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
+        </a>
+        <button id="exp-mobile-btn" type="button" aria-label="Toggle menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 border border-outline bg-surface-container text-on-surface">
+          <span id="exp-mobile-icon" class="material-symbols-outlined text-title-lg">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="exp-mobile-drawer" class="hidden md:hidden bg-surface border-b border-outline px-6 py-6">
+      <nav class="flex flex-col gap-gutter-md">
+        <a href="#about" class="exp-nav-link font-display text-headline-md text-on-surface hover:text-primary">ABOUT AISA</a>
+        <a href="#explore" class="exp-nav-link font-display text-headline-md text-on-surface hover:text-secondary">WHAT WE EXPLORE</a>
+        <a href="#team" class="exp-nav-link font-display text-headline-md text-on-surface hover:text-tertiary">MEET THE TEAM</a>
+        <a href="#join" class="exp-nav-link mt-2 inline-flex items-center justify-center px-5 py-3 bg-primary text-on-primary font-label text-label-lg">JOIN AISA ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO: ENORMOUS OVERLAPPING AISA + 3D SCULPTURE + CURSOR-RESPONSIVE ELEMENTS -->
+    <section id="hero" class="relative min-h-screen pt-20 flex flex-col justify-between bg-surface dot-pattern overflow-hidden border-b border-outline">
+      <div class="max-w-7xl mx-auto px-6 w-full flex-1 flex flex-col justify-center py-8 md:py-12 relative">
+
+        <!-- Playful Floating Graphic Elements (Cursor-Responsive) -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm mb-4 relative z-30">
+          <div class="inline-flex items-center gap-gutter-sm px-3 py-1.5 bg-surface-container border border-outline">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDo6PEcYunJYfjT-oqfhY-cJRAtFmdmXLBF4WzYYjPO3B0kQpXrlNmanoRAOdaFrBac9HpW2KXgj-HXt-FYJIDKE1weVRnY-jlfvrn3ID7GQKTRdKAlbn257Dt8ZGUXHO5_bwHSAkCDVC3Y-xagKVa4Bjl-1_3bNnfFnA2fflZCbzKztiE5vhD2kjja-hMveQljvswEcUrdc6ZCqGvfM3rsa5h07ypQ4RBsXbuMlBKcpsigQPnl3fWsXis" alt="AISA Crest" class="w-6 h-6 rounded-full object-contain bg-on-surface p-0.5" data-stitch-original-src="58c653488933dd9c===../../uploads/image-92dbdd.png">
+            <span class="font-label text-label-sm text-on-surface uppercase">MMIT, LOHEGAON // EST. 2022</span>
+          </div>
+          <div data-parallax="18" class="parallax-el px-3.5 py-1.5 bg-surface border border-tertiary text-tertiary font-label text-label-sm font-semibold -rotate-2">
+            CURIOSITY × INTELLIGENCE
+          </div>
+        </div>
+
+        <!-- Overlapping Giant Typography & Abstract 3D Sculpture -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center relative">
+          <!-- Left / Overlapping Giant AISA -->
+          <div class="lg:col-span-7 relative z-20 flex flex-col gap-gutter-md lg:pr-4">
+            <h1 class="font-display text-display-lg-mobile md:text-display-xl text-on-surface tracking-tighter leading-none md:scale-125 md:origin-left select-none">
+              AISA<span class="text-primary">.</span>
+            </h1>
+
+            <div class="mt-2 md:mt-6 flex flex-col gap-gutter-sm max-w-md bg-surface/90 p-4 border-l-2 border-primary">
+              <p class="font-display text-title-lg text-on-surface">
+                Student AI playground at MMIT.
+              </p>
+              <p class="font-body text-body-sm text-on-surface-variant">
+                We question, prototype, and push intelligence forward.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-2">
+              <a href="#explore" class="group inline-flex items-center gap-gutter-sm px-6 py-4 bg-primary text-on-primary font-label text-label-lg font-semibold border-2 border-primary hover:bg-surface hover:text-primary transition-colors duration-state-change">
+                <span>ENTER THE LAB</span>
+                <span class="material-symbols-outlined text-title-md transition-transform duration-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="#team" class="inline-flex items-center gap-gutter-xs px-5 py-4 border border-outline bg-surface-container text-on-surface font-label text-label-md hover:border-secondary hover:text-secondary transition-colors duration-state-change">
+                <span>MEET THE HUMANS</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right / Abstract 3D Sculpture Partially Overlapped by Typography on Desktop -->
+          <div class="lg:col-span-6 lg:-ml-20 mt-8 lg:mt-0 relative z-10">
+            <div data-parallax="-14" class="parallax-el relative aspect-square max-w-lg mx-auto border border-outline bg-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDHXad8E1UfKOK90b4iCOKK26MST_ulm_qCXmYETgpBm9oXyV44sEqXdpra72z041igYjubMWoftch0id-82GaWImp7_GKnnzeFrGp5mRndU6FbpYuxtP6liPmn4oATljRVn-iyEV_chSfg0MuZ4D4cgowrZLnG2kX7IvAL7gqfwCOqoXIvQf8sF-NvNRUNEkqZVs6Gm7FL5704P2N87hfWoenmMnSnXb83udC5a4XggXXKfS9O3j1XtS1B" alt="Abstract 3D liquid-chrome and acid-lime sculpture" class="w-full h-full object-cover" data-stitch-original-src="c41a987b4c6dd2cd===../../images/exp_hero_sculpture.jpg">
+              <div class="absolute bottom-4 right-4 px-3 py-1.5 bg-surface/95 border border-outline font-label text-label-sm text-secondary">
+                [ AI &amp; DS COLLECTIVE ]
+              </div>
+            </div>
+            <!-- Floating Decorative Coral Crosshair -->
+            <div data-parallax="24" class="parallax-el hidden md:flex items-center justify-center w-14 h-14 bg-secondary text-on-secondary font-display text-headline-md absolute -bottom-5 -left-5 rotate-6 border border-surface">
+              ✦
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kinetic Marquee -->
+      <div class="border-t border-outline bg-primary text-on-primary py-3 overflow-hidden">
+        <div class="animate-marquee font-display text-title-md uppercase tracking-wide whitespace-nowrap">
+          <span class="mx-6">ARTIFICIAL INTELLIGENCE</span><span class="mx-2">✦</span>
+          <span class="mx-6">MACHINE LEARNING</span><span class="mx-2">✦</span>
+          <span class="mx-6">GENERATIVE AI</span><span class="mx-2">✦</span>
+          <span class="mx-6">DATA SCIENCE</span><span class="mx-2">✦</span>
+          <span class="mx-6">COMPUTER VISION</span><span class="mx-2">✦</span>
+          <span class="mx-6">ROBOTICS</span><span class="mx-2">✦</span>
+          <span class="mx-6">ARTIFICIAL INTELLIGENCE</span><span class="mx-2">✦</span>
+          <span class="mx-6">MACHINE LEARNING</span><span class="mx-2">✦</span>
+          <span class="mx-6">GENERATIVE AI</span><span class="mx-2">✦</span>
+          <span class="mx-6">DATA SCIENCE</span><span class="mx-2">✦</span>
+          <span class="mx-6">COMPUTER VISION</span><span class="mx-2">✦</span>
+          <span class="mx-6">ROBOTICS</span><span class="mx-2">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT AISA: UNCONVENTIONAL VISUAL STORYTELLING COMPOSITION -->
+    <section id="about" class="py-section-sm md:py-section-lg bg-surface-container border-b border-outline">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+          <!-- Left Oversized Editorial Statement -->
+          <div class="lg:col-span-7 flex flex-col justify-between gap-gutter-lg p-6 md:p-10 bg-surface border border-outline">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-secondary uppercase">01 // ABOUT AISA</span>
+              <span class="font-label text-label-sm text-on-surface-variant">MMIT, LOHEGAON</span>
+            </div>
+            <h2 class="font-display text-display-md-mobile md:text-display-lg text-on-surface leading-none">
+              NOT A CLUB.<br>
+              AN <span class="text-primary">OPEN</span> AI<br>
+              PLAYGROUND.
+            </h2>
+            <p class="font-body text-body-lg text-on-surface-variant max-w-md">
+              Built by AI &amp; DS students who prefer shipping experiments over sitting through slides.
+            </p>
+          </div>
+
+          <!-- Right Stacked Asymmetric Visual Story Blocks (Mission + Vision) -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <!-- Mission Block in Acid Lime -->
+            <div class="tilt-card flex-1 p-6 md:p-8 bg-primary text-on-primary diag-stripes flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm uppercase font-semibold">MISSION</span>
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bolt</span>
+              </div>
+              <p class="font-display text-headline-md leading-tight">
+                Turn classroom curiosity into working prototypes.
+              </p>
+            </div>
+
+            <!-- Vision + Culture Split -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+              <div class="tilt-card p-6 bg-secondary text-on-secondary flex flex-col justify-between gap-gutter-md">
+                <span class="font-label text-label-sm uppercase font-semibold">VISION</span>
+                <p class="font-display text-title-lg leading-snug">
+                  Fearless student research culture.
+                </p>
+              </div>
+              <div class="tilt-card p-6 bg-surface border border-outline flex flex-col justify-between gap-gutter-md">
+                <span class="font-label text-label-sm text-tertiary uppercase">SINCE</span>
+                <span class="font-display text-display-md-mobile md:text-display-md text-on-surface">2022</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. WHAT WE EXPLORE: IRREGULAR BENTO COMPOSITION -->
+    <section id="explore" class="py-section-sm md:py-section-lg bg-surface border-b border-outline">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md mb-12">
+          <div>
+            <span class="font-label text-label-md text-primary uppercase">02 // WHAT WE EXPLORE</span>
+            <h2 class="font-display text-display-md-mobile md:text-display-lg text-on-surface leading-none">
+              SIX RABBIT HOLES.
+            </h2>
+          </div>
+          <span class="font-label text-label-sm text-on-surface-variant">IRREGULAR LABS // MMIT</span>
+        </div>
+
+        <!-- Irregular Bento Grid: Every card has its own size, color, graphic & personality -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+
+          <!-- 01. Artificial Intelligence — Large Horizontal Primary Block -->
+          <article class="md:col-span-7 tilt-card p-6 md:p-8 bg-primary text-on-primary flex flex-col justify-between min-h-[260px] relative overflow-hidden">
+            <div class="flex items-start justify-between">
+              <span class="font-label text-label-md font-semibold">01 // CORE</span>
+              <span class="font-label text-label-sm border border-on-primary px-2 py-0.5 select-none">AI</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs mt-8">
+              <h3 class="font-display text-headline-lg-mobile md:text-headline-lg leading-tight">Artificial Intelligence</h3>
+              <p class="font-body text-body-md opacity-90 max-w-md">Reasoning, multi-agent systems &amp; autonomous decision logic.</p>
+            </div>
+          </article>
+
+          <!-- 02. Machine Learning — Tall Vertical Block (Spans 2 rows on desktop) -->
+          <article class="md:col-span-5 md:row-span-2 tilt-card p-6 md:p-8 bg-surface-container border border-outline flex flex-col justify-between min-h-[300px] dot-pattern">
+            <div class="flex items-start justify-between">
+              <span class="px-2.5 py-1 bg-secondary text-on-secondary font-label text-label-sm font-semibold">02 // MODELS</span>
+              <span class="material-symbols-outlined text-headline-lg text-secondary" aria-hidden="true">model_training</span>
+            </div>
+            <div class="my-auto py-8 flex items-center justify-center">
+              <div class="w-28 h-28 rounded-full border-2 border-dashed border-secondary flex items-center justify-center">
+                <span class="font-label text-label-md text-secondary">∇ LOSS</span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface leading-tight">Machine Learning</h3>
+              <p class="font-body text-body-sm text-on-surface-variant text-balance">Training pipelines, RL experiments &amp; statistical craft.</p>
+            </div>
+          </article>
+
+          <!-- 03. Generative AI — Compact Coral Punch Card -->
+          <article class="md:col-span-4 tilt-card p-6 bg-tertiary text-on-tertiary flex flex-col justify-between min-h-[220px]">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm font-semibold">03 // SYNTHESIS</span>
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+            </div>
+            <div class="mt-6">
+              <h3 class="font-display text-headline-md leading-tight">Generative AI</h3>
+              <p class="font-body text-body-sm mt-1 opacity-90">LLMs, diffusion &amp; RAG.</p>
+            </div>
+          </article>
+
+          <!-- 04. Data Science — Compact Dark Architectural Card -->
+          <article class="md:col-span-3 tilt-card p-6 bg-surface-container-high border border-outline flex flex-col justify-between min-h-[220px]">
+            <span class="font-label text-label-sm text-primary">04 // SIGNALS</span>
+            <div class="my-4 flex items-end gap-1.5 h-10" aria-hidden="true">
+              <span class="w-2 h-4 bg-primary"></span>
+              <span class="w-2 h-8 bg-secondary"></span>
+              <span class="w-2 h-6 bg-tertiary"></span>
+              <span class="w-2 h-10 bg-primary"></span>
+            </div>
+            <div>
+              <h3 class="font-display text-title-lg text-on-surface">Data Science</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Patterns in noise.</p>
+            </div>
+          </article>
+
+          <!-- 05. Computer Vision — Electric Violet Offset Card -->
+          <article class="md:col-span-5 tilt-card p-6 md:p-8 bg-secondary text-on-secondary flex flex-col justify-between min-h-[220px]">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm font-semibold">05 // PERCEPTION</span>
+              <span class="font-label text-label-sm border border-on-secondary px-2 py-0.5">[ BBOX ]</span>
+            </div>
+            <div class="mt-6">
+              <h3 class="font-display text-headline-md leading-tight">Computer Vision</h3>
+              <p class="font-body text-body-sm mt-1 opacity-90">Spatial detection, tracking &amp; visual understanding.</p>
+            </div>
+          </article>
+
+          <!-- 06. Robotics & Automation — Wide Brutalist Strip -->
+          <article class="md:col-span-7 tilt-card p-6 md:p-8 bg-surface-container border border-outline flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md min-h-[220px]">
+            <div class="flex flex-col gap-gutter-xs max-w-md">
+              <span class="font-label text-label-sm text-tertiary">06 // EMBODIED</span>
+              <h3 class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface leading-tight">Robotics &amp; Automation</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Edge intelligence, sensors &amp; physical actuation.</p>
+            </div>
+            <div class="self-start sm:self-end px-4 py-2 bg-surface border border-outline font-label text-label-sm text-primary">
+              HARDWARE × CODE
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MEET THE TEAM: ASYMMETRICAL PORTRAITS + HOVER REVEALS -->
+    <section id="team" class="py-section-sm md:py-section-lg bg-surface-container-low border-b border-outline">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-12">
+          <div>
+            <span class="font-label text-label-md text-tertiary uppercase">03 // MEET THE TEAM</span>
+            <h2 class="font-display text-display-md-mobile md:text-display-lg text-on-surface leading-none">THE HUMANS.</h2>
+          </div>
+
+          <!-- Category Tabs -->
+          <div role="tablist" aria-label="Team categories" class="flex flex-wrap items-center gap-gutter-xs">
+            <button role="tab" data-exp-team="core" aria-selected="true" class="exp-team-btn px-4 py-2 bg-primary text-on-primary font-label text-label-md font-semibold">CORE COMMITTEE</button>
+            <button role="tab" data-exp-team="faculty" aria-selected="false" class="exp-team-btn px-4 py-2 border border-outline bg-surface text-on-surface-variant hover:text-on-surface font-label text-label-md">FACULTY COORDINATORS</button>
+            <button role="tab" data-exp-team="members" aria-selected="false" class="exp-team-btn px-4 py-2 border border-outline bg-surface text-on-surface-variant hover:text-on-surface font-label text-label-md">ASSOCIATION MEMBERS</button>
+          </div>
+        </div>
+
+        <!-- Asymmetrical Editorial Portrait Grid (Hover reveals on desktop, clean caption on mobile) -->
+        <div id="exp-team-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-gutter-lg items-end">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. AISA MANIFESTO: WHAT WE BELIEVE -->
+    <section id="manifesto" class="py-section-sm md:py-section-lg bg-surface border-b border-outline overflow-hidden">
+      <div class="max-w-7xl mx-auto px-6 flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm mb-4">
+          <span class="font-label text-label-md text-primary uppercase">04 // AISA MANIFESTO</span>
+          <span class="font-label text-label-sm text-on-surface-variant">WHAT WE BELIEVE</span>
+        </div>
+
+        <div class="relative flex flex-col gap-gutter-sm md:gap-0 select-none">
+          <p class="font-display text-display-md-mobile md:text-display-xl text-on-surface leading-none tracking-tighter">
+            THINK <span class="text-primary">DIFFERENT.</span>
+          </p>
+
+          <p class="font-display text-headline-lg-mobile md:text-display-lg text-on-surface leading-none md:self-end md:-mt-3 z-10">
+            <span class="bg-secondary text-on-secondary px-3 py-1 inline-block">QUESTION</span> EVERYTHING.
+          </p>
+
+          <p class="font-display text-display-md-mobile md:text-display-lg text-tertiary leading-none md:ml-16 md:-mt-2 z-20">
+            CREATE THE UNEXPECTED.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md md:mt-4">
+            <p class="font-display text-display-lg-mobile md:text-display-xl text-primary leading-none tracking-tighter">
+              SHAPE WHAT&#39;S NEXT<span class="text-on-surface">.</span>
+            </p>
+            <span class="px-3 py-1.5 border border-outline bg-surface-container font-label text-label-sm text-on-surface-variant rotate-2">
+              NO PERMISSION NEEDED
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CURIOSITY LAB: PLAYFUL INTERACTIVE PLAYGROUND -->
+    <section id="curiosity-lab" class="py-section-sm md:py-section-lg bg-surface-container-low border-b border-outline overflow-hidden">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md mb-10">
+          <div>
+            <span class="font-label text-label-md text-secondary uppercase">05 // CURIOSITY LAB</span>
+            <h2 class="font-display text-display-md-mobile md:text-display-md text-on-surface leading-none">
+              POKE THE MACHINE.
+            </h2>
+          </div>
+          <span class="font-label text-label-sm text-on-surface-variant">CLICK NODES TO DISCOVER</span>
+        </div>
+
+        <div class="relative border border-outline bg-surface p-6 md:p-10 dot-pattern overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+            <!-- Floating Interactive 3D & Geometric Nodes -->
+            <div class="lg:col-span-5 flex flex-col items-center justify-center gap-gutter-md relative py-4">
+              <button id="lab-orb-trigger" type="button" aria-label="Cycle AI curiosity fact" class="group relative w-52 h-52 md:w-64 md:h-64 rounded-full border-2 border-dashed border-primary p-3 transition-transform duration-card-hover hover:scale-105 hover:rotate-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDHXad8E1UfKOK90b4iCOKK26MST_ulm_qCXmYETgpBm9oXyV44sEqXdpra72z041igYjubMWoftch0id-82GaWImp7_GKnnzeFrGp5mRndU6FbpYuxtP6liPmn4oATljRVn-iyEV_chSfg0MuZ4D4cgowrZLnG2kX7IvAL7gqfwCOqoXIvQf8sF-NvNRUNEkqZVs6Gm7FL5704P2N87hfWoenmMnSnXb83udC5a4XggXXKfS9O3j1XtS1B" alt="Interactive 3D AI curiosity artifact" class="w-full h-full object-cover rounded-full" data-stitch-original-src="c41a987b4c6dd2cd===../../images/exp_hero_sculpture.jpg">
+                <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 px-3 py-1 bg-primary text-on-primary font-label text-label-sm font-semibold whitespace-nowrap">
+                  TAP TO MUTATE ✦
+                </span>
+              </button>
+
+              <!-- Floating Interactive Fact Selector Pills -->
+              <div class="flex flex-wrap items-center justify-center gap-gutter-sm pt-2">
+                <button type="button" data-fact-idx="0" class="lab-fact-pill px-3 py-1.5 bg-primary text-on-primary font-label text-label-sm font-semibold">01 // PERCEPTRON</button>
+                <button type="button" data-fact-idx="1" class="lab-fact-pill px-3 py-1.5 border border-outline bg-surface-container text-on-surface-variant hover:text-on-surface font-label text-label-sm">02 // ATTENTION</button>
+                <button type="button" data-fact-idx="2" class="lab-fact-pill px-3 py-1.5 border border-outline bg-surface-container text-on-surface-variant hover:text-on-surface font-label text-label-sm">03 // EMERGENCE</button>
+                <button type="button" data-fact-idx="3" class="lab-fact-pill px-3 py-1.5 border border-outline bg-surface-container text-on-surface-variant hover:text-on-surface font-label text-label-sm">04 // LATENT</button>
+              </div>
+            </div>
+
+            <!-- Interactive Fact Display -->
+            <div class="lg:col-span-7 flex flex-col gap-gutter-md bg-surface-container border border-outline p-6 md:p-8">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span id="lab-fact-tag" class="px-2.5 py-1 bg-secondary text-on-secondary font-label text-label-sm font-semibold">FACT // 01</span>
+                <span id="lab-fact-year" class="font-label text-label-sm text-tertiary">1957</span>
+              </div>
+              <h3 id="lab-fact-title" class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface leading-tight">
+                The First Neural Hardware Was Wired by Hand.
+              </h3>
+              <p id="lab-fact-body" class="font-body text-body-md text-on-surface-variant max-w-prose">
+                Frank Rosenblatt&#39;s Mark I Perceptron used 400 photocells and motorized potentiometers to learn simple visual patterns—decades before GPUs existed.
+              </p>
+              <div class="pt-2 flex items-center justify-between border-t border-outline-variant">
+                <span class="font-label text-label-sm text-on-surface-variant">CURIOSITY_ENGINE // READY</span>
+                <button id="lab-next-btn" type="button" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:underline">
+                  <span>NEXT SIGNAL</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. JOIN AISA: BOLD VISUAL ENDING -->
+    <section id="join" class="py-section-sm md:py-section-lg bg-primary text-on-primary border-b border-surface overflow-hidden">
+      <div class="max-w-7xl mx-auto px-6 flex flex-col gap-gutter-xl">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-md font-semibold uppercase">06 // YOUR MOVE</span>
+          <span class="font-label text-label-sm px-3 py-1 bg-surface text-primary">MMIT, LOHEGAON</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
+          <div class="lg:col-span-8">
+            <h2 class="font-display text-display-lg-mobile md:text-display-xl leading-none tracking-tighter">
+              JOIN<br>AISA<span class="bg-surface text-tertiary px-2 inline-block">.</span>
+            </h2>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col gap-gutter-md lg:pb-3">
+            <p class="font-display text-headline-md leading-tight">
+              Curious minds wanted. No gatekeeping.
+            </p>
+            <a href="mailto:aisa.mmit@placeholder.edu" class="group inline-flex items-center justify-between px-6 py-4 bg-surface text-on-surface font-label text-label-lg hover:bg-tertiary hover:text-on-tertiary transition-colors duration-state-change">
+              <span>APPLY / CONNECT</span>
+              <span class="material-symbols-outlined text-title-lg transition-transform duration-state-change group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true">north_east</span>
+            </a>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-2 font-label text-label-sm">
+              <a href="mailto:aisa.mmit@placeholder.edu" class="underline hover:opacity-75">aisa.mmit@placeholder.edu</a>
+              <span>•</span>
+              <a href="#instagram" class="hover:underline">IG</a>
+              <a href="#linkedin" class="hover:underline">LI</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. COMPLETE ASYMMETRICAL FOOTER WITH INTACT AISA LOGO -->
+  <footer class="bg-surface text-on-surface border-t border-outline pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col gap-gutter-xl">
+      <!-- Top Asymmetrical Brand & Back-to-Top Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start pb-10 border-b border-outline">
+        <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDo6PEcYunJYfjT-oqfhY-cJRAtFmdmXLBF4WzYYjPO3B0kQpXrlNmanoRAOdaFrBac9HpW2KXgj-HXt-FYJIDKE1weVRnY-jlfvrn3ID7GQKTRdKAlbn257Dt8ZGUXHO5_bwHSAkCDVC3Y-xagKVa4Bjl-1_3bNnfFnA2fflZCbzKztiE5vhD2kjja-hMveQljvswEcUrdc6ZCqGvfM3rsa5h07ypQ4RBsXbuMlBKcpsigQPnl3fWsXis" alt="AISA MMIT Logo" class="w-14 h-14 rounded-full object-contain bg-on-surface p-0.5 border border-outline shrink-0" data-stitch-original-src="58c653488933dd9c===../../uploads/image-92dbdd.png">
+            <span class="font-display text-display-md-mobile md:text-display-lg leading-none tracking-tighter">
+              AISA<span class="text-primary">.</span>
+            </span>
+          </div>
+          <div>
+            <p class="font-display text-title-lg text-on-surface">Artificial Intelligence Students Association</p>
+            <p class="font-label text-label-sm text-secondary uppercase">MMIT, Lohegaon • Pune • ESTD. 2022</p>
+          </div>
+        </div>
+
+        <!-- Quick Navigation Links -->
+        <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-sm text-on-surface-variant uppercase">NAVIGATE</span>
+          <a href="#hero" class="font-label text-label-md text-on-surface hover:text-primary transition-colors">01. Hero</a>
+          <a href="#about" class="font-label text-label-md text-on-surface hover:text-primary transition-colors">02. About AISA</a>
+          <a href="#explore" class="font-label text-label-md text-on-surface hover:text-secondary transition-colors">03. What We Explore</a>
+          <a href="#team" class="font-label text-label-md text-on-surface hover:text-tertiary transition-colors">04. Meet the Team</a>
+          <a href="#manifesto" class="font-label text-label-md text-on-surface hover:text-primary transition-colors">05. Manifesto</a>
+          <a href="#curiosity-lab" class="font-label text-label-md text-on-surface hover:text-secondary transition-colors">06. Curiosity Lab</a>
+        </div>
+
+        <!-- Socials & Back to Top -->
+        <div class="lg:col-span-3 flex flex-col justify-between gap-gutter-lg h-full">
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase">CONNECT</span>
+            <a href="mailto:aisa.mmit@placeholder.edu" class="font-body text-body-sm text-on-surface hover:text-primary">aisa.mmit@placeholder.edu</a>
+            <div class="flex items-center gap-gutter-md pt-1">
+              <a href="#instagram" class="font-label text-label-md text-primary hover:underline">Instagram</a>
+              <a href="#linkedin" class="font-label text-label-md text-secondary hover:underline">LinkedIn</a>
+            </div>
+          </div>
+
+          <a href="#hero" class="self-start lg:self-end inline-flex items-center gap-gutter-xs px-4 py-2.5 bg-surface-container border border-outline font-label text-label-sm text-primary hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+            <span>BACK TO TOP</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_upward</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright Row -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+        <span class="font-label text-label-sm text-on-surface-variant">© 2026 Artificial Intelligence Students Association — MMIT, Lohegaon.</span>
+        <span class="font-label text-label-sm text-secondary">STAY CURIOUS.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script data-stitch-original-script="7825a05cf2cc4beb===../../images/exp_portrait_1.jpg|||4bdf8934f3ddf226===../../images/exp_portrait_2.jpg|||491fcf42bcbb942f===../../images/exp_portrait_3.jpg|||4bdf8934f3ddf226===../../images/exp_portrait_2.jpg|||7825a05cf2cc4beb===../../images/exp_portrait_1.jpg|||4bdf8934f3ddf226===../../images/exp_portrait_2.jpg|||491fcf42bcbb942f===../../images/exp_portrait_3.jpg|||7825a05cf2cc4beb===../../images/exp_portrait_1.jpg|||491fcf42bcbb942f===../../images/exp_portrait_3.jpg|||4bdf8934f3ddf226===../../images/exp_portrait_2.jpg">
+    const EXP_TEAM = {
+      core: [
+        { name: '[President Name]', role: 'President', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAfNSPKs1CtoM0RINx0n7OFpAXQn_yf6gQYY2l8HiWqin-t_vlso1Hqq59YLBbzl-0pdFwJq4Tbkdrd_tGXaD-DTaSciRHxTU68R240KgxF_rWNQYqZWMMZ8OKhFbmNh3m0G5ZmBQz1-gxM7L_LxB0imgVxoSxWhVqNM1iF8l-zOsv8u7LndVARKZ0fLSbzJ9pE96nU8xySXXjYF9-pk4R5RaLmOGnB4ayHPbUpmf8Hvtca7fMYuQrP', span: 'lg:col-span-5', aspect: 'aspect-[3/4]', crop: 'rounded-none', offset: '', badge: 'bg-primary text-on-primary' },
+        { name: '[Vice President Name]', role: 'Vice President', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCMgZN6d_af4QiBz8AP2Tf2x54mZkk8hhMFBRhNAo_2K7i17YKNRSgow4dZ49WjbHCc3JohneXktHVsMz0TlV5DjrCw-7m3iqSnqrO5uhVayuSlXhBzhsrw4aJlbRoB-oiuWGgujFuE7A4GJ7XBNiSaWRFXEBKwtenwUE8jdmlanfB3J_XacG7XxYYYr9_ECQWnnssRUfFuBStYhST-ZfxUHWVtpIOEG8bm95vjTaxUDBI8X53lS8mL', span: 'lg:col-span-4', aspect: 'aspect-square', crop: 'rounded-t-full', offset: 'lg:mb-8', badge: 'bg-secondary text-on-secondary' },
+        { name: '[Secretary Name]', role: 'Secretary', img: 'https://lh3.googleusercontent.com/aida/ALJJyrB6sRblJFL17_2zY40Zp5ayMPIs1ozFaBD2-wia_K6teJ4eVLs05Im0VCHLctkSNYX4DkzJHHVaojwp59sCN_mMnnbmx3R3vzKfvaDliH2KjYmVlU0sZ4SMFnyyyO4GxJW_trdVwqGhRbiCJmBCxCQFAwbAR2fmPi8YKnhUPggr9B18A-6lk4-z0yRi5k6F-KbQTOtqiGadKOSt1HJUVWNe8tMEmJCMu5L1Ef0r7dC3rdmB_K6Fi2BY', span: 'lg:col-span-3', aspect: 'aspect-[4/5]', crop: 'rounded-none', offset: '', badge: 'bg-tertiary text-on-tertiary' },
+        { name: '[Joint Secretary Name]', role: 'Joint Secretary', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCMgZN6d_af4QiBz8AP2Tf2x54mZkk8hhMFBRhNAo_2K7i17YKNRSgow4dZ49WjbHCc3JohneXktHVsMz0TlV5DjrCw-7m3iqSnqrO5uhVayuSlXhBzhsrw4aJlbRoB-oiuWGgujFuE7A4GJ7XBNiSaWRFXEBKwtenwUE8jdmlanfB3J_XacG7XxYYYr9_ECQWnnssRUfFuBStYhST-ZfxUHWVtpIOEG8bm95vjTaxUDBI8X53lS8mL', span: 'lg:col-span-4', aspect: 'aspect-[4/3]', crop: 'rounded-none', offset: '', badge: 'bg-primary text-on-primary' },
+        { name: '[Treasurer Name]', role: 'Treasurer', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAfNSPKs1CtoM0RINx0n7OFpAXQn_yf6gQYY2l8HiWqin-t_vlso1Hqq59YLBbzl-0pdFwJq4Tbkdrd_tGXaD-DTaSciRHxTU68R240KgxF_rWNQYqZWMMZ8OKhFbmNh3m0G5ZmBQz1-gxM7L_LxB0imgVxoSxWhVqNM1iF8l-zOsv8u7LndVARKZ0fLSbzJ9pE96nU8xySXXjYF9-pk4R5RaLmOGnB4ayHPbUpmf8Hvtca7fMYuQrP', span: 'lg:col-span-5 lg:col-start-8', aspect: 'aspect-[16/10]', crop: 'rounded-none', offset: '', badge: 'bg-secondary text-on-secondary' }
+      ],
+      faculty: [
+        { name: '[Faculty Coordinator 01]', role: 'Faculty Advisor', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCMgZN6d_af4QiBz8AP2Tf2x54mZkk8hhMFBRhNAo_2K7i17YKNRSgow4dZ49WjbHCc3JohneXktHVsMz0TlV5DjrCw-7m3iqSnqrO5uhVayuSlXhBzhsrw4aJlbRoB-oiuWGgujFuE7A4GJ7XBNiSaWRFXEBKwtenwUE8jdmlanfB3J_XacG7XxYYYr9_ECQWnnssRUfFuBStYhST-ZfxUHWVtpIOEG8bm95vjTaxUDBI8X53lS8mL', span: 'lg:col-span-6', aspect: 'aspect-[4/3]', crop: 'rounded-none', offset: '', badge: 'bg-secondary text-on-secondary' },
+        { name: '[Faculty Coordinator 02]', role: 'Faculty Co-Coordinator', img: 'https://lh3.googleusercontent.com/aida/ALJJyrB6sRblJFL17_2zY40Zp5ayMPIs1ozFaBD2-wia_K6teJ4eVLs05Im0VCHLctkSNYX4DkzJHHVaojwp59sCN_mMnnbmx3R3vzKfvaDliH2KjYmVlU0sZ4SMFnyyyO4GxJW_trdVwqGhRbiCJmBCxCQFAwbAR2fmPi8YKnhUPggr9B18A-6lk4-z0yRi5k6F-KbQTOtqiGadKOSt1HJUVWNe8tMEmJCMu5L1Ef0r7dC3rdmB_K6Fi2BY', span: 'lg:col-span-5 lg:col-start-8', aspect: 'aspect-square', crop: 'rounded-t-full', offset: '', badge: 'bg-primary text-on-primary' }
+      ],
+      members: [
+        { name: '[Tech Lead]', role: 'Technical Team', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAfNSPKs1CtoM0RINx0n7OFpAXQn_yf6gQYY2l8HiWqin-t_vlso1Hqq59YLBbzl-0pdFwJq4Tbkdrd_tGXaD-DTaSciRHxTU68R240KgxF_rWNQYqZWMMZ8OKhFbmNh3m0G5ZmBQz1-gxM7L_LxB0imgVxoSxWhVqNM1iF8l-zOsv8u7LndVARKZ0fLSbzJ9pE96nU8xySXXjYF9-pk4R5RaLmOGnB4ayHPbUpmf8Hvtca7fMYuQrP', span: 'lg:col-span-5', aspect: 'aspect-[3/4]', crop: 'rounded-none', offset: '', badge: 'bg-primary text-on-primary' },
+        { name: '[Creative Lead]', role: 'Creative Team', img: 'https://lh3.googleusercontent.com/aida/ALJJyrB6sRblJFL17_2zY40Zp5ayMPIs1ozFaBD2-wia_K6teJ4eVLs05Im0VCHLctkSNYX4DkzJHHVaojwp59sCN_mMnnbmx3R3vzKfvaDliH2KjYmVlU0sZ4SMFnyyyO4GxJW_trdVwqGhRbiCJmBCxCQFAwbAR2fmPi8YKnhUPggr9B18A-6lk4-z0yRi5k6F-KbQTOtqiGadKOSt1HJUVWNe8tMEmJCMu5L1Ef0r7dC3rdmB_K6Fi2BY', span: 'lg:col-span-4', aspect: 'aspect-square', crop: 'rounded-t-full', offset: 'lg:mb-6', badge: 'bg-tertiary text-on-tertiary' },
+        { name: '[Events Lead]', role: 'Event Management', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCMgZN6d_af4QiBz8AP2Tf2x54mZkk8hhMFBRhNAo_2K7i17YKNRSgow4dZ49WjbHCc3JohneXktHVsMz0TlV5DjrCw-7m3iqSnqrO5uhVayuSlXhBzhsrw4aJlbRoB-oiuWGgujFuE7A4GJ7XBNiSaWRFXEBKwtenwUE8jdmlanfB3J_XacG7XxYYYr9_ECQWnnssRUfFuBStYhST-ZfxUHWVtpIOEG8bm95vjTaxUDBI8X53lS8mL', span: 'lg:col-span-3', aspect: 'aspect-[3/4]', crop: 'rounded-none', offset: '', badge: 'bg-secondary text-on-secondary' }
+      ]
+    };
+
+    let expTeamTab = 'core';
+    function renderExpTeam() {
+      const list = EXP_TEAM[expTeamTab] || [];
+      document.getElementById('exp-team-grid').innerHTML = list.map(m => `
+        <article class="${m.span} ${m.offset} group relative border border-outline bg-surface overflow-hidden ${m.crop}">
+          <div class="${m.aspect} overflow-hidden relative bg-surface-container">
+            <img src="${m.img}" alt="${m.name}" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+            <!-- Hover Reveal Overlay on Desktop + Clean Bar on Mobile -->
+            <div class="md:opacity-0 md:translate-y-2 md:group-hover:opacity-100 md:group-hover:translate-y-0 transition-all duration-card-hover absolute inset-x-0 bottom-0 p-4 bg-surface/95 border-t border-outline flex items-center justify-between gap-2">
+              <div>
+                <h3 class="font-display text-title-md text-on-surface">${m.name}</h3>
+                <span class="font-label text-label-sm text-on-surface-variant uppercase">${m.role}</span>
+              </div>
+              <span class="px-2 py-0.5 font-label text-label-sm font-semibold ${m.badge}">AISA</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderExpTeam();
+
+      // Mobile menu
+      const mBtn = document.getElementById('exp-mobile-btn');
+      const mDrawer = document.getElementById('exp-mobile-drawer');
+      const mIcon = document.getElementById('exp-mobile-icon');
+      mBtn.addEventListener('click', () => {
+        const open = !mDrawer.classList.contains('hidden');
+        mDrawer.classList.toggle('hidden');
+        mBtn.setAttribute('aria-expanded', String(!open));
+        mIcon.textContent = open ? 'menu' : 'close';
+      });
+      document.querySelectorAll('.exp-nav-link').forEach(a => a.addEventListener('click', () => {
+        mDrawer.classList.add('hidden');
+        mBtn.setAttribute('aria-expanded', 'false');
+        mIcon.textContent = 'menu';
+      }));
+
+      // Team tabs
+      document.querySelectorAll('.exp-team-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          expTeamTab = btn.dataset.expTeam;
+          document.querySelectorAll('.exp-team-btn').forEach(b => {
+            const act = b.dataset.expTeam === expTeamTab;
+            b.setAttribute('aria-selected', String(act));
+            b.className = act
+              ? 'exp-team-btn px-4 py-2 bg-primary text-on-primary font-label text-label-md font-semibold'
+              : 'exp-team-btn px-4 py-2 border border-outline bg-surface text-on-surface-variant hover:text-on-surface font-label text-label-md';
+          });
+          renderExpTeam();
+        });
+      });
+
+      // Subtle Cursor-Responsive Parallax in Hero
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const hero = document.getElementById('hero');
+      const parallaxEls = document.querySelectorAll('.parallax-el');
+      if (hero && !prefersReduced) {
+        hero.addEventListener('mousemove', (e) => {
+          const rect = hero.getBoundingClientRect();
+          const nx = (e.clientX - rect.left) / rect.width - 0.5;
+          const ny = (e.clientY - rect.top) / rect.height - 0.5;
+          parallaxEls.forEach(el => {
+            const factor = Number(el.dataset.parallax || 12);
+            el.style.transform = `translate3d(${nx * factor}px, ${ny * factor}px, 0)`;
+          });
+        });
+      }
+
+      // Curiosity Lab Interactive Fact Cycler
+      const LAB_FACTS = [
+        {
+          tag: 'FACT // 01',
+          year: '1957',
+          title: 'The First Neural Hardware Was Wired by Hand.',
+          body: "Frank Rosenblatt's Mark I Perceptron used 400 photocells and motorized potentiometers to learn simple visual patterns—decades before GPUs existed."
+        },
+        {
+          tag: 'FACT // 02',
+          year: '2017',
+          title: 'Attention Replaced Recurrence Overnight.',
+          body: 'Eight researchers published "Attention Is All You Need," showing that parallel self-attention could outperform sequential RNNs and sparking the LLM era.'
+        },
+        {
+          tag: 'FACT // 03',
+          year: '2020+',
+          title: 'Scale Unlocked Unprogrammed Abilities.',
+          body: 'Models trained purely to predict the next token unexpectedly learned arithmetic, code synthesis, and multi-step reasoning without explicit rules.'
+        },
+        {
+          tag: 'FACT // 04',
+          year: 'TODAY',
+          title: 'Latent Space Turns Geometry Into Meaning.',
+          body: 'Inside embedding models, concepts behave like vectors—so vector arithmetic can navigate from king to queen or from sketch to photorealistic render.'
+        }
+      ];
+
+      let labIdx = 0;
+      const factTag = document.getElementById('lab-fact-tag');
+      const factYear = document.getElementById('lab-fact-year');
+      const factTitle = document.getElementById('lab-fact-title');
+      const factBody = document.getElementById('lab-fact-body');
+      const orbTrigger = document.getElementById('lab-orb-trigger');
+      const nextBtn = document.getElementById('lab-next-btn');
+
+      function updateLabFact(idx) {
+        labIdx = idx % LAB_FACTS.length;
+        const f = LAB_FACTS[labIdx];
+        if (factTag) factTag.textContent = f.tag;
+        if (factYear) factYear.textContent = f.year;
+        if (factTitle) factTitle.textContent = f.title;
+        if (factBody) factBody.textContent = f.body;
+        document.querySelectorAll('.lab-fact-pill').forEach((p, i) => {
+          const active = i === labIdx;
+          p.className = active
+            ? 'lab-fact-pill px-3 py-1.5 bg-primary text-on-primary font-label text-label-sm font-semibold'
+            : 'lab-fact-pill px-3 py-1.5 border border-outline bg-surface-container text-on-surface-variant hover:text-on-surface font-label text-label-sm';
+        });
+      }
+
+      document.querySelectorAll('.lab-fact-pill').forEach(pill => {
+        pill.addEventListener('click', () => updateLabFact(Number(pill.dataset.factIdx)));
+      });
+      if (orbTrigger) orbTrigger.addEventListener('click', () => updateLabFact(labIdx + 1));
+      if (nextBtn) nextBtn.addEventListener('click', () => updateLabFact(labIdx + 1));
+    });
+  </script>
+
+
+</body></html>
