@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, m, useReducedMotion } from 'motion/react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { EXPLORE_TRACKS } from '../data/aisaData';
 
@@ -67,7 +67,7 @@ export function JoinModal({ isOpen, initialTrack, onClose }: JoinModalProps) {
   return (
     <AnimatePresence>
       {isOpen && (
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -78,7 +78,7 @@ export function JoinModal({ isOpen, initialTrack, onClose }: JoinModalProps) {
           aria-modal="true"
           aria-labelledby="join-modal-title"
         >
-          <motion.div
+          <m.div
             initial={prefersReduced ? false : { opacity: 0, y: 20, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={prefersReduced ? undefined : { opacity: 0, y: 12, scale: 0.97 }}
@@ -90,7 +90,7 @@ export function JoinModal({ isOpen, initialTrack, onClose }: JoinModalProps) {
               <span className="font-label text-label-sm text-primary uppercase">
                 AISA // MMIT LOHEGAON
               </span>
-              <motion.button
+              <m.button
                 type="button"
                 whileTap={{ scale: 0.92 }}
                 onClick={handleResetAndClose}
@@ -98,11 +98,11 @@ export function JoinModal({ isOpen, initialTrack, onClose }: JoinModalProps) {
                 className="w-9 h-9 border border-outline bg-surface text-on-surface hover:border-primary hover:text-primary inline-flex items-center justify-center cursor-pointer"
               >
                 <span className="material-symbols-outlined text-title-md">close</span>
-              </motion.button>
+              </m.button>
             </div>
 
             {submitted ? (
-              <motion.div
+              <m.div
                 initial={prefersReduced ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.25 }}
@@ -124,16 +124,16 @@ export function JoinModal({ isOpen, initialTrack, onClose }: JoinModalProps) {
                   session timings.
                 </p>
                 <div className="pt-2 flex justify-end">
-                  <motion.button
+                  <m.button
                     type="button"
                     whileTap={{ scale: 0.96 }}
                     onClick={handleResetAndClose}
                     className="px-5 py-3 bg-primary text-on-primary font-label text-label-md font-semibold hover:bg-tertiary transition-colors cursor-pointer"
                   >
                     DONE
-                  </motion.button>
+                  </m.button>
                 </div>
-              </motion.div>
+              </m.div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-gutter-md">
                 <div>
@@ -242,7 +242,7 @@ export function JoinModal({ isOpen, initialTrack, onClose }: JoinModalProps) {
                   >
                     CANCEL
                   </button>
-                  <motion.button
+                  <m.button
                     type="submit"
                     whileHover={{ y: -1 }}
                     whileTap={{ scale: 0.96 }}
@@ -252,12 +252,12 @@ export function JoinModal({ isOpen, initialTrack, onClose }: JoinModalProps) {
                     <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                       north_east
                     </span>
-                  </motion.button>
+                  </m.button>
                 </div>
               </form>
             )}
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

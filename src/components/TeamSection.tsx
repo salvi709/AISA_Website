@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, m, useReducedMotion } from 'motion/react';
 import { useState } from 'react';
 import { EXP_TEAM, TEAM_CATEGORIES, type TeamCategory } from '../data/aisaData';
 import { ResilientImage } from './ResilientImage';
@@ -20,10 +20,10 @@ export function TeamSection() {
   return (
     <section
       id="team"
-      className="py-section-sm md:py-section-lg bg-surface-container-low border-b border-outline overflow-hidden"
+      className="cv-section py-section-sm md:py-section-lg bg-surface-container-low border-b border-outline overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-6">
-        <motion.div
+        <m.div
           initial={prefersReduced ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
@@ -39,7 +39,7 @@ export function TeamSection() {
             </h2>
           </div>
 
-          {/* Category Tabs with shared layoutId indicator */}
+          {/* Category Tabs */}
           <div
             role="tablist"
             aria-label="Team categories"
@@ -48,78 +48,73 @@ export function TeamSection() {
             {TEAM_CATEGORIES.map((cat) => {
               const active = cat.id === activeTab;
               return (
-                <button
+                <m.button
                   key={cat.id}
                   type="button"
                   role="tab"
                   aria-selected={active}
+                  whileTap={prefersReduced ? undefined : { scale: 0.96 }}
                   onClick={() => handleTabChange(cat.id)}
-                  className={`relative px-4 py-2 font-label text-label-md whitespace-nowrap cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                  className={`px-4 py-2 font-label text-label-md whitespace-nowrap cursor-pointer transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                     active
-                      ? 'text-on-primary font-semibold'
+                      ? 'bg-primary text-on-primary font-semibold'
                       : 'border border-outline bg-surface text-on-surface-variant hover:text-on-surface'
                   }`}
                 >
-                  {active && (
-                    <motion.span
-                      layoutId="team-tab-pill"
-                      transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                      className="absolute inset-0 bg-primary z-0"
-                    />
-                  )}
-                  <span className="relative z-10">{cat.label}</span>
-                </button>
+                  {cat.label}
+                </m.button>
               );
             })}
           </div>
-        </motion.div>
+        </m.div>
 
         {/* Asymmetrical Editorial Portrait Grid */}
         <AnimatePresence mode="wait">
-          <motion.div
+          <m.div
             key={activeTab}
             id="exp-team-grid"
             role="tabpanel"
             initial={prefersReduced ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReduced ? undefined : { opacity: 0, y: -8 }}
-            transition={{ duration: 0.25, ease: TEAM_EASE }}
+            transition={{ duration: 0.22, ease: TEAM_EASE }}
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-gutter-lg items-end"
           >
-            {members.map((m, idx) => {
-              const isTapped = tappedMemberId === m.id;
+            {members.map((mItem, idx) => {
+              const isTapped = tappedMemberId === mItem.id;
               return (
-                <motion.article
-                  key={m.id}
-                  initial={prefersReduced ? false : { opacity: 0, y: 26, scale: 0.97 }}
+                <m.article
+                  key={mItem.id}
+                  initial={prefersReduced ? false : { opacity: 0, y: 24, scale: 0.97 }}
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
                   viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.5, delay: idx * 0.08, ease: TEAM_EASE }}
-                  onClick={() => setTappedMemberId((prev) => (prev === m.id ? null : m.id))}
+                  transition={{ duration: 0.45, delay: idx * 0.07, ease: TEAM_EASE }}
+                  onClick={() => setTappedMemberId((prev) => (prev === mItem.id ? null : mItem.id))}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault();
-                      setTappedMemberId((prev) => (prev === m.id ? null : m.id));
+                      setTappedMemberId((prev) => (prev === mItem.id ? null : mItem.id));
                     }
                   }}
                   tabIndex={0}
                   aria-pressed={isTapped}
-                  className={`${m.span} ${m.offset} group relative border ${
+                  className={`${mItem.span} ${mItem.offset} group relative border ${
                     isTapped ? 'border-primary' : 'border-outline hover:border-on-surface-variant'
-                  } bg-surface overflow-hidden ${m.crop} cursor-pointer transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary`}
+                  } bg-surface overflow-hidden ${mItem.crop} cursor-pointer transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary`}
                 >
-                  <div className={`${m.aspect} overflow-hidden relative bg-surface-container`}>
+                  <div className={`${mItem.aspect} overflow-hidden relative bg-surface-container`}>
                     <ResilientImage
-                      src={m.img}
-                      alt={m.name}
-                      fallbackLabel={m.role}
+                      src={mItem.img}
+                      alt={mItem.name}
+                      fallbackLabel={mItem.role}
+                      loading="lazy"
+                      decoding="async"
                       className={`w-full h-full object-cover transition-all duration-500 ease-out ${
                         isTapped
                           ? 'scale-105 brightness-105'
                           : 'group-hover:scale-105 group-hover:brightness-105'
                       }`}
                     />
-                    {/* Hover Reveal Overlay on Desktop + Tap/Clean Bar on Mobile */}
                     <div
                       className={`transition-all duration-300 ease-out absolute inset-x-0 bottom-0 p-4 bg-surface/95 border-t border-outline flex items-center justify-between gap-2 ${
                         isTapped
@@ -128,22 +123,22 @@ export function TeamSection() {
                       }`}
                     >
                       <div>
-                        <h3 className="font-display text-title-md text-on-surface">{m.name}</h3>
+                        <h3 className="font-display text-title-md text-on-surface">{mItem.name}</h3>
                         <span className="font-label text-label-sm text-on-surface-variant uppercase">
-                          {m.role}
+                          {mItem.role}
                         </span>
                       </div>
                       <span
-                        className={`px-2 py-0.5 font-label text-label-sm font-semibold ${m.badge}`}
+                        className={`px-2 py-0.5 font-label text-label-sm font-semibold ${mItem.badge}`}
                       >
                         AISA
                       </span>
                     </div>
                   </div>
-                </motion.article>
+                </m.article>
               );
             })}
-          </motion.div>
+          </m.div>
         </AnimatePresence>
       </div>
     </section>

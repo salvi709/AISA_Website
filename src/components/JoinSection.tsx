@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'motion/react';
+import { m, useReducedMotion } from 'motion/react';
 
 interface JoinSectionProps {
   onOpenJoin: () => void;
@@ -13,10 +13,10 @@ export function JoinSection({ onOpenJoin, onSocialClick }: JoinSectionProps) {
   return (
     <section
       id="join"
-      className="py-section-sm md:py-section-lg bg-primary text-on-primary border-b border-surface overflow-hidden"
+      className="cv-section py-section-sm md:py-section-lg bg-primary text-on-primary border-b border-surface overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-6 flex flex-col gap-gutter-xl">
-        <motion.div
+        <m.div
           initial={prefersReduced ? false : { opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
@@ -27,11 +27,11 @@ export function JoinSection({ onOpenJoin, onSocialClick }: JoinSectionProps) {
           <span className="font-label text-label-sm px-3 py-1 bg-surface text-primary">
             MMIT, LOHEGAON
           </span>
-        </motion.div>
+        </m.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
           <div className="lg:col-span-8">
-            <motion.h2
+            <m.h2
               initial={prefersReduced ? false : { opacity: 0, y: 32 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
@@ -41,7 +41,7 @@ export function JoinSection({ onOpenJoin, onSocialClick }: JoinSectionProps) {
               JOIN
               <br />
               AISA
-              <motion.span
+              <m.span
                 initial={prefersReduced ? false : { scale: 0.5, rotate: -15 }}
                 whileInView={{ scale: 1, rotate: 0 }}
                 viewport={{ once: true, amount: 0.4 }}
@@ -49,11 +49,11 @@ export function JoinSection({ onOpenJoin, onSocialClick }: JoinSectionProps) {
                 className="bg-surface text-tertiary px-2 inline-block"
               >
                 .
-              </motion.span>
-            </motion.h2>
+              </m.span>
+            </m.h2>
           </div>
 
-          <motion.div
+          <m.div
             initial={prefersReduced ? false : { opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
@@ -63,7 +63,7 @@ export function JoinSection({ onOpenJoin, onSocialClick }: JoinSectionProps) {
             <p className="font-display text-headline-md leading-tight">
               Curious minds wanted. No gatekeeping.
             </p>
-            <motion.button
+            <m.button
               type="button"
               onClick={onOpenJoin}
               whileHover={prefersReduced ? undefined : { y: -2 }}
@@ -77,7 +77,7 @@ export function JoinSection({ onOpenJoin, onSocialClick }: JoinSectionProps) {
               >
                 north_east
               </span>
-            </motion.button>
+            </m.button>
             <div className="flex flex-wrap items-center gap-gutter-md pt-2 font-label text-label-sm">
               <a href="mailto:aisa.mmit@placeholder.edu" className="underline hover:opacity-75">
                 aisa.mmit@placeholder.edu
@@ -98,7 +98,7 @@ export function JoinSection({ onOpenJoin, onSocialClick }: JoinSectionProps) {
                 LI
               </button>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>

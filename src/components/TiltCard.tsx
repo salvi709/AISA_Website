@@ -1,11 +1,11 @@
 import {
-  motion,
+  m,
   useMotionTemplate,
   useMotionValue,
   useReducedMotion,
   useSpring,
 } from 'motion/react';
-import type { KeyboardEvent, MouseEvent, ReactNode } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 
 interface TiltCardProps {
   children: ReactNode;
@@ -31,12 +31,22 @@ export function TiltCard({
   ariaLabel,
 }: TiltCardProps) {
   const prefersReduced = useReducedMotion();
-  const mouseX = useMotionValue(0.5);
-  const mouseY = useMotionValue(0.5);
+  const [finePointer, setFinePointer] = useState(false);
+  const rectRef = useRef<DOMRect | null>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
+    setFinePointer(mq.matches);
+    const handler = (e: MediaQueryListEvent) => setFinePointer(e.matches);
+    mq.addEventListener('change', handler);
+    return () => mq.removeEventListener('change', handler);
+  }, []);
+
+  const interactiveTilt = finePointer && !prefersReduced;
+
   const spotX = useMotionValue(50);
   const spotY = useMotionValue(50);
   const spotOpacity = useMotionValue(0);
-
   const rawRotateX = useMotionValue(0);
   const rawRotateY = useMotionValue(0);
 
@@ -46,14 +56,18 @@ export function TiltCard({
 
   const background = useMotionTemplate`radial-gradient(360px circle at ${spotX}% ${spotY}%, ${spotlightColor}, transparent 70%)`;
 
+  const handleMouseEnter = (e: MouseEvent<HTMLElement>) => {
+    if (!interactiveTilt) return;
+    rectRef.current = e.currentTarget.getBoundingClientRect();
+  };
+
   const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
-    if (prefersReduced) return;
-    const rect = e.currentTarget.getBoundingClientRect();
+    if (!interactiveTilt) return;
+    const rect = rectRef.current ?? e.currentTarget.getBoundingClientRect();
+    rectRef.current = rect;
     if (!rect.width || !rect.height) return;
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
-    mouseX.set(px);
-    mouseY.set(py);
     spotX.set(px * 100);
     spotY.set(py * 100);
     spotOpacity.set(1);
@@ -62,40 +76,43 @@ export function TiltCard({
   };
 
   const handleMouseLeave = () => {
+    rectRef.current = null;
+    if (!interactiveTilt) return;
     spotOpacity.set(0);
     rawRotateX.set(0);
     rawRotateY.set(0);
   };
 
   return (
-    <motion.article
+    <m.article
       onClick={onClick}
       onKeyDown={onKeyDown}
       tabIndex={tabIndex}
       role={role}
       aria-label={ariaLabel}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      onMouseEnter={interactiveTilt ? handleMouseEnter : undefined}
+      onMouseMove={interactiveTilt ? handleMouseMove : undefined}
+      onMouseLeave={interactiveTilt ? handleMouseLeave : undefined}
       style={
-        prefersReduced
-          ? undefined
-          : {
+        interactiveTilt
+          ? {
               transformPerspective: 900,
               rotateX,
               rotateY,
             }
+          : undefined
       }
       whileTap={onClick && !prefersReduced ? { scale: 0.985 } : undefined}
-      className={`relative ${className}`}
+      className={`relative hover:will-change-transform ${className}`}
     >
-      {!prefersReduced && (
-        <motion.div
+      {interactiveTilt && (
+        <m.div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0"
           style={{ background, opacity: smoothOpacity }}
         />
       )}
       <div className="relative z-10 h-full flex flex-col justify-between">{children}</div>
-    </motion.article>
+    </m.article>
   );
 }

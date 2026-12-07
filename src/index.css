@@ -156,6 +156,7 @@
   display: flex;
   width: max-content;
   animation: marquee-scroll 22s linear infinite;
+  will-change: transform;
 }
 
 .group\/marquee:hover .animate-marquee {
@@ -164,10 +165,17 @@
 
 .animate-float {
   animation: float-slow 5.5s ease-in-out infinite;
+  will-change: transform;
 }
 
 .animate-orbit-slow {
   animation: orbit-spin 28s linear infinite;
+  will-change: transform;
+}
+
+.cv-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
 }
 
 .dot-pattern {

@@ -1,5 +1,5 @@
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { useState } from 'react';
+import { AnimatePresence, m, useReducedMotion } from 'motion/react';
+import { useState, type KeyboardEvent } from 'react';
 import { EXPLORE_TRACKS, type ExploreTrack } from '../data/aisaData';
 import { TiltCard } from './TiltCard';
 
@@ -13,14 +13,9 @@ export function ExploreSection({ onSelectTrackToJoin }: ExploreSectionProps) {
   const [selectedTrack, setSelectedTrack] = useState<ExploreTrack | null>(null);
   const prefersReduced = useReducedMotion();
 
-  const ai = EXPLORE_TRACKS[0];
-  const ml = EXPLORE_TRACKS[1];
-  const genai = EXPLORE_TRACKS[2];
-  const ds = EXPLORE_TRACKS[3];
-  const cv = EXPLORE_TRACKS[4];
-  const robotics = EXPLORE_TRACKS[5];
+  const [ai, ml, genai, ds, cv, robotics] = EXPLORE_TRACKS;
 
-  const handleCardKey = (track: ExploreTrack) => (e: React.KeyboardEvent<HTMLElement>) => {
+  const handleCardKey = (track: ExploreTrack) => (e: KeyboardEvent<HTMLElement>) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       setSelectedTrack(track);
@@ -30,10 +25,10 @@ export function ExploreSection({ onSelectTrackToJoin }: ExploreSectionProps) {
   return (
     <section
       id="explore"
-      className="py-section-sm md:py-section-lg bg-surface border-b border-outline overflow-hidden"
+      className="cv-section py-section-sm md:py-section-lg bg-surface border-b border-outline overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-6">
-        <motion.div
+        <m.div
           initial={prefersReduced ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
@@ -51,12 +46,12 @@ export function ExploreSection({ onSelectTrackToJoin }: ExploreSectionProps) {
           <span className="font-label text-label-sm text-on-surface-variant">
             IRREGULAR LABS // MMIT
           </span>
-        </motion.div>
+        </m.div>
 
         {/* Irregular Bento Grid — Each card has its own signature interaction */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
-          {/* 01. Artificial Intelligence — Neural node mesh + badge arrow expansion */}
-          <motion.div
+          {/* 01. Artificial Intelligence */}
+          <m.div
             initial={prefersReduced ? false : { opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -73,7 +68,6 @@ export function ExploreSection({ onSelectTrackToJoin }: ExploreSectionProps) {
               maxTilt={4}
               className="group w-full p-6 md:p-8 bg-primary text-on-primary min-h-[260px] overflow-hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface"
             >
-              {/* Subtle neural constellation geometry on hover */}
               <svg
                 aria-hidden="true"
                 viewBox="0 0 180 120"
@@ -108,10 +102,10 @@ export function ExploreSection({ onSelectTrackToJoin }: ExploreSectionProps) {
                 <p className="font-body text-body-md opacity-90 max-w-md">{ai.description}</p>
               </div>
             </TiltCard>
-          </motion.div>
+          </m.div>
 
-          {/* 02. Machine Learning — Rotating gradient-descent ring + model icon spin */}
-          <motion.div
+          {/* 02. Machine Learning */}
+          <m.div
             initial={prefersReduced ? false : { opacity: 0, x: 24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -159,10 +153,10 @@ export function ExploreSection({ onSelectTrackToJoin }: ExploreSectionProps) {
                 </p>
               </div>
             </TiltCard>
-          </motion.div>
+          </m.div>
 
-          {/* 03. Generative AI — Diagonal sheen + sparkle rotation */}
-          <motion.div
+          {/* 03. Generative AI */}
+          <m.div
             initial={prefersReduced ? false : { opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -197,10 +191,10 @@ export function ExploreSection({ onSelectTrackToJoin }: ExploreSectionProps) {
                 <p className="font-body text-body-sm mt-1 opacity-90">{genai.description}</p>
               </div>
             </TiltCard>
-          </motion.div>
+          </m.div>
 
-          {/* 04. Data Science — Live reactive telemetry equalizer bars */}
-          <motion.div
+          {/* 04. Data Science */}
+          <m.div
             initial={prefersReduced ? false : { opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -229,10 +223,10 @@ export function ExploreSection({ onSelectTrackToJoin }: ExploreSectionProps) {
                 <p className="font-body text-body-sm text-on-surface-variant">{ds.description}</p>
               </div>
             </TiltCard>
-          </motion.div>
+          </m.div>
 
-          {/* 05. Computer Vision — Bounding box reticle lock-on */}
-          <motion.div
+          {/* 05. Computer Vision */}
+          <m.div
             initial={prefersReduced ? false : { opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -249,7 +243,6 @@ export function ExploreSection({ onSelectTrackToJoin }: ExploreSectionProps) {
               maxTilt={5}
               className="group w-full p-6 md:p-8 bg-secondary text-on-secondary min-h-[220px] overflow-hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface"
             >
-              {/* Reticle corner brackets locking in on hover */}
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2 border-on-secondary opacity-0 group-hover:opacity-100 group-hover:translate-x-1 group-hover:translate-y-1 transition-all duration-200"
@@ -270,10 +263,10 @@ export function ExploreSection({ onSelectTrackToJoin }: ExploreSectionProps) {
                 <p className="font-body text-body-sm mt-1 opacity-90">{cv.description}</p>
               </div>
             </TiltCard>
-          </motion.div>
+          </m.div>
 
-          {/* 06. Robotics & Automation — Mechanical edge sweep + hardware tag snap */}
-          <motion.div
+          {/* 06. Robotics & Automation */}
+          <m.div
             initial={prefersReduced ? false : { opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -309,14 +302,14 @@ export function ExploreSection({ onSelectTrackToJoin }: ExploreSectionProps) {
                 </div>
               </div>
             </TiltCard>
-          </motion.div>
+          </m.div>
         </div>
       </div>
 
       {/* Interactive Lab Track Brief Modal */}
       <AnimatePresence>
         {selectedTrack && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -327,7 +320,7 @@ export function ExploreSection({ onSelectTrackToJoin }: ExploreSectionProps) {
             aria-modal="true"
             aria-labelledby="track-modal-title"
           >
-            <motion.div
+            <m.div
               initial={prefersReduced ? false : { opacity: 0, y: 18, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={prefersReduced ? undefined : { opacity: 0, y: 10, scale: 0.97 }}
@@ -339,7 +332,7 @@ export function ExploreSection({ onSelectTrackToJoin }: ExploreSectionProps) {
                 <span className="font-label text-label-sm text-primary uppercase">
                   {selectedTrack.code}
                 </span>
-                <motion.button
+                <m.button
                   type="button"
                   whileTap={{ scale: 0.92 }}
                   onClick={() => setSelectedTrack(null)}
@@ -347,7 +340,7 @@ export function ExploreSection({ onSelectTrackToJoin }: ExploreSectionProps) {
                   className="w-9 h-9 border border-outline bg-surface text-on-surface hover:border-primary hover:text-primary inline-flex items-center justify-center cursor-pointer"
                 >
                   <span className="material-symbols-outlined text-title-md">close</span>
-                </motion.button>
+                </m.button>
               </div>
 
               <div>
@@ -410,7 +403,7 @@ export function ExploreSection({ onSelectTrackToJoin }: ExploreSectionProps) {
                 >
                   CLOSE
                 </button>
-                <motion.button
+                <m.button
                   type="button"
                   whileHover={{ y: -1 }}
                   whileTap={{ scale: 0.96 }}
@@ -425,10 +418,10 @@ export function ExploreSection({ onSelectTrackToJoin }: ExploreSectionProps) {
                   <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                     north_east
                   </span>
-                </motion.button>
+                </m.button>
               </div>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
     </section>

@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, m, useReducedMotion } from 'motion/react';
 import { useState } from 'react';
 import { ASSETS, LAB_FACTS } from '../data/aisaData';
 import { ResilientImage } from './ResilientImage';
@@ -20,10 +20,10 @@ export function CuriosityLabSection() {
   return (
     <section
       id="curiosity-lab"
-      className="py-section-sm md:py-section-lg bg-surface-container-low border-b border-outline overflow-hidden"
+      className="cv-section py-section-sm md:py-section-lg bg-surface-container-low border-b border-outline overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-6">
-        <motion.div
+        <m.div
           initial={prefersReduced ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
@@ -41,9 +41,9 @@ export function CuriosityLabSection() {
           <span className="font-label text-label-sm text-on-surface-variant">
             CLICK NODES TO DISCOVER
           </span>
-        </motion.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           initial={prefersReduced ? false : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -54,13 +54,12 @@ export function CuriosityLabSection() {
             {/* Floating Interactive 3D & Geometric Nodes */}
             <div className="lg:col-span-5 flex flex-col items-center justify-center gap-gutter-md relative py-4">
               <div className="relative flex items-center justify-center">
-                {/* Outer slow orbiting tactical ring */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute -inset-3 rounded-full border border-dashed border-secondary/40 animate-orbit-slow"
                 />
 
-                <motion.button
+                <m.button
                   id="lab-orb-trigger"
                   type="button"
                   aria-label="Cycle AI curiosity fact"
@@ -75,6 +74,8 @@ export function CuriosityLabSection() {
                     src={ASSETS.heroSculpture}
                     alt="Interactive 3D AI curiosity artifact"
                     fallbackLabel="NEURAL ORB"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover rounded-full transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                   <span
@@ -83,34 +84,27 @@ export function CuriosityLabSection() {
                   >
                     TAP TO MUTATE ✦
                   </span>
-                </motion.button>
+                </m.button>
               </div>
 
-              {/* Floating Interactive Fact Selector Pills with shared layoutId */}
+              {/* Floating Interactive Fact Selector Pills */}
               <div className="flex flex-wrap items-center justify-center gap-gutter-sm pt-2">
                 {LAB_FACTS.map((fact, idx) => {
                   const active = idx === labIdx;
                   return (
-                    <motion.button
+                    <m.button
                       key={fact.tag}
                       type="button"
                       whileTap={prefersReduced ? undefined : { scale: 0.95 }}
                       onClick={() => handleSelectFact(idx)}
-                      className={`relative px-3 py-1.5 font-label text-label-sm whitespace-nowrap cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                      className={`px-3 py-1.5 font-label text-label-sm whitespace-nowrap cursor-pointer transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                         active
-                          ? 'text-on-primary font-semibold'
+                          ? 'bg-primary text-on-primary font-semibold'
                           : 'border border-outline bg-surface-container text-on-surface-variant hover:text-on-surface'
                       }`}
                     >
-                      {active && (
-                        <motion.span
-                          layoutId="lab-pill-active"
-                          transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                          className="absolute inset-0 bg-primary z-0"
-                        />
-                      )}
-                      <span className="relative z-10">{fact.pillLabel}</span>
-                    </motion.button>
+                      {fact.pillLabel}
+                    </m.button>
                   );
                 })}
               </div>
@@ -119,12 +113,12 @@ export function CuriosityLabSection() {
             {/* Interactive Fact Display */}
             <div className="lg:col-span-7 flex flex-col gap-gutter-md bg-surface-container border border-outline p-6 md:p-8 min-h-[260px] justify-between">
               <AnimatePresence mode="wait">
-                <motion.div
+                <m.div
                   key={currentFact.tag}
                   initial={prefersReduced ? false : { opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={prefersReduced ? undefined : { opacity: 0, y: -10 }}
-                  transition={{ duration: 0.24, ease: LAB_EASE }}
+                  transition={{ duration: 0.22, ease: LAB_EASE }}
                   className="flex flex-col gap-gutter-md"
                 >
                   <div className="flex items-center justify-between gap-gutter-sm">
@@ -153,14 +147,14 @@ export function CuriosityLabSection() {
                   >
                     {currentFact.body}
                   </p>
-                </motion.div>
+                </m.div>
               </AnimatePresence>
 
               <div className="pt-2 flex items-center justify-between border-t border-outline-variant">
                 <span className="font-label text-label-sm text-on-surface-variant">
                   CURIOSITY_ENGINE // READY
                 </span>
-                <motion.button
+                <m.button
                   id="lab-next-btn"
                   type="button"
                   whileTap={prefersReduced ? undefined : { scale: 0.95 }}
@@ -174,11 +168,11 @@ export function CuriosityLabSection() {
                   >
                     arrow_forward
                   </span>
-                </motion.button>
+                </m.button>
               </div>
             </div>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

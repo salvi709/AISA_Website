@@ -1,17 +1,23 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 
 interface ResilientImageProps {
   src: string;
   alt: string;
   className?: string;
   fallbackLabel?: string;
+  loading?: 'eager' | 'lazy';
+  decoding?: 'sync' | 'async' | 'auto';
+  fetchPriority?: 'high' | 'low' | 'auto';
 }
 
-export function ResilientImage({
+export const ResilientImage = memo(function ResilientImage({
   src,
   alt,
   className = '',
   fallbackLabel = 'AISA',
+  loading = 'lazy',
+  decoding = 'async',
+  fetchPriority = 'auto',
 }: ResilientImageProps) {
   const [failed, setFailed] = useState(false);
 
@@ -33,9 +39,12 @@ export function ResilientImage({
     <img
       src={src}
       alt={alt}
+      loading={loading}
+      decoding={decoding}
+      fetchPriority={fetchPriority}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={className}
     />
   );
-}
+});

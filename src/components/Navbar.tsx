@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
+import { AnimatePresence, m, useScroll, useSpring } from 'motion/react';
 import { useState } from 'react';
 import { ASSETS } from '../data/aisaData';
 import { ResilientImage } from './ResilientImage';
@@ -25,11 +25,11 @@ export function Navbar({ onOpenJoin }: NavbarProps) {
   const closeMobile = () => setMobileOpen(false);
 
   return (
-    <motion.header
+    <m.header
       id="exp-navbar"
       initial={{ opacity: 0, y: -14 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
       className="fixed top-0 inset-x-0 z-50 bg-surface/95 backdrop-blur-xs border-b border-outline-variant"
     >
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-gutter-md">
@@ -37,7 +37,7 @@ export function Navbar({ onOpenJoin }: NavbarProps) {
           href="#hero"
           className="flex items-center gap-gutter-sm group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0"
         >
-          <motion.div
+          <m.div
             whileHover={{ rotate: 18, scale: 1.08 }}
             whileTap={{ scale: 0.94 }}
             transition={{ type: 'spring', stiffness: 360, damping: 20 }}
@@ -46,9 +46,12 @@ export function Navbar({ onOpenJoin }: NavbarProps) {
               src={ASSETS.logo}
               alt="AISA Official Logo"
               fallbackLabel="A"
+              loading="eager"
+              decoding="sync"
+              fetchPriority="high"
               className="w-9 h-9 rounded-full object-contain bg-on-surface p-0.5 border border-outline"
             />
-          </motion.div>
+          </m.div>
           <span className="font-display text-title-md text-on-surface tracking-tight whitespace-nowrap">
             AISA<span className="text-primary">/</span>MMIT
           </span>
@@ -71,7 +74,7 @@ export function Navbar({ onOpenJoin }: NavbarProps) {
         </nav>
 
         <div className="flex items-center gap-gutter-sm shrink-0">
-          <motion.button
+          <m.button
             type="button"
             onClick={onOpenJoin}
             whileHover={{ y: -1 }}
@@ -86,8 +89,8 @@ export function Navbar({ onOpenJoin }: NavbarProps) {
             >
               north_east
             </span>
-          </motion.button>
-          <motion.button
+          </m.button>
+          <m.button
             id="exp-mobile-btn"
             type="button"
             aria-label="Toggle menu"
@@ -99,12 +102,12 @@ export function Navbar({ onOpenJoin }: NavbarProps) {
             <span id="exp-mobile-icon" className="material-symbols-outlined text-title-lg">
               {mobileOpen ? 'close' : 'menu'}
             </span>
-          </motion.button>
+          </m.button>
         </div>
       </div>
 
       {/* Scroll progress indicator */}
-      <motion.div
+      <m.div
         aria-hidden="true"
         style={{ scaleX }}
         className="h-[2px] w-full bg-primary origin-left"
@@ -112,7 +115,7 @@ export function Navbar({ onOpenJoin }: NavbarProps) {
 
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
+          <m.div
             id="exp-mobile-drawer"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
@@ -126,7 +129,7 @@ export function Navbar({ onOpenJoin }: NavbarProps) {
                 { href: '#explore', label: 'WHAT WE EXPLORE', color: 'hover:text-secondary' },
                 { href: '#team', label: 'MEET THE TEAM', color: 'hover:text-tertiary' },
               ].map((link, idx) => (
-                <motion.a
+                <m.a
                   key={link.href}
                   href={link.href}
                   onClick={closeMobile}
@@ -136,9 +139,9 @@ export function Navbar({ onOpenJoin }: NavbarProps) {
                   className={`exp-nav-link font-display text-headline-md text-on-surface ${link.color}`}
                 >
                   {link.label}
-                </motion.a>
+                </m.a>
               ))}
-              <motion.button
+              <m.button
                 type="button"
                 whileTap={{ scale: 0.97 }}
                 onClick={() => {
@@ -148,11 +151,11 @@ export function Navbar({ onOpenJoin }: NavbarProps) {
                 className="exp-nav-link mt-2 inline-flex items-center justify-center px-5 py-3 bg-primary text-on-primary font-label text-label-lg font-semibold cursor-pointer"
               >
                 JOIN AISA ↗
-              </motion.button>
+              </m.button>
             </nav>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </m.header>
   );
 }

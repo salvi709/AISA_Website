@@ -1,5 +1,5 @@
-import { animate, motion, useInView, useReducedMotion } from 'motion/react';
-import { useEffect, useRef, useState } from 'react';
+import { animate, m, useInView, useReducedMotion } from 'motion/react';
+import { useEffect, useRef } from 'react';
 import { TiltCard } from './TiltCard';
 
 const REVEAL_EASE = [0.16, 1, 0.3, 1] as const;
@@ -8,18 +8,23 @@ function AnimatedYear({ target }: { target: number }) {
   const prefersReduced = useReducedMotion();
   const ref = useRef<HTMLSpanElement | null>(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
-  const [displayYear, setDisplayYear] = useState(prefersReduced ? target : 2000);
 
   useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
     if (prefersReduced) {
-      setDisplayYear(target);
+      el.textContent = String(target);
       return;
     }
     if (!inView) return;
     const controls = animate(2000, target, {
-      duration: 0.9,
+      duration: 0.85,
       ease: REVEAL_EASE,
-      onUpdate: (latest) => setDisplayYear(Math.round(latest)),
+      onUpdate: (latest) => {
+        if (ref.current) {
+          ref.current.textContent = String(Math.round(latest));
+        }
+      },
     });
     return () => controls.stop();
   }, [inView, target, prefersReduced]);
@@ -29,7 +34,7 @@ function AnimatedYear({ target }: { target: number }) {
       ref={ref}
       className="font-display text-display-md-mobile md:text-display-md text-on-surface tabular-nums"
     >
-      {displayYear}
+      {prefersReduced ? target : 2000}
     </span>
   );
 }
@@ -40,12 +45,12 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="py-section-sm md:py-section-lg bg-surface-container border-b border-outline overflow-hidden"
+      className="cv-section py-section-sm md:py-section-lg bg-surface-container border-b border-outline overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
           {/* Left Oversized Editorial Statement */}
-          <motion.div
+          <m.div
             initial={prefersReduced ? false : { opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
@@ -63,7 +68,7 @@ export function AboutSection() {
 
             <h2 className="font-display text-display-md-mobile md:text-display-lg text-on-surface leading-none">
               <span className="block overflow-hidden">
-                <motion.span
+                <m.span
                   className="block"
                   initial={prefersReduced ? false : { y: '100%' }}
                   whileInView={{ y: '0%' }}
@@ -71,10 +76,10 @@ export function AboutSection() {
                   transition={{ duration: 0.55, delay: 0.05, ease: REVEAL_EASE }}
                 >
                   NOT A CLUB.
-                </motion.span>
+                </m.span>
               </span>
               <span className="block overflow-hidden">
-                <motion.span
+                <m.span
                   className="block"
                   initial={prefersReduced ? false : { y: '100%' }}
                   whileInView={{ y: '0%' }}
@@ -82,10 +87,10 @@ export function AboutSection() {
                   transition={{ duration: 0.55, delay: 0.14, ease: REVEAL_EASE }}
                 >
                   AN <span className="text-primary">OPEN</span> AI
-                </motion.span>
+                </m.span>
               </span>
               <span className="block overflow-hidden">
-                <motion.span
+                <m.span
                   className="block"
                   initial={prefersReduced ? false : { y: '100%' }}
                   whileInView={{ y: '0%' }}
@@ -93,11 +98,11 @@ export function AboutSection() {
                   transition={{ duration: 0.55, delay: 0.23, ease: REVEAL_EASE }}
                 >
                   PLAYGROUND.
-                </motion.span>
+                </m.span>
               </span>
             </h2>
 
-            <motion.p
+            <m.p
               initial={prefersReduced ? false : { opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.4 }}
@@ -106,13 +111,13 @@ export function AboutSection() {
             >
               Built by AI &amp; DS students who prefer shipping experiments over sitting through
               slides.
-            </motion.p>
-          </motion.div>
+            </m.p>
+          </m.div>
 
           {/* Right Stacked Asymmetric Visual Story Blocks (Mission + Vision) */}
           <div className="lg:col-span-5 flex flex-col gap-gutter-lg">
             {/* Mission Block in Acid Lime */}
-            <motion.div
+            <m.div
               initial={prefersReduced ? false : { opacity: 0, x: 24 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.25 }}
@@ -137,11 +142,11 @@ export function AboutSection() {
                   Turn classroom curiosity into working prototypes.
                 </p>
               </TiltCard>
-            </motion.div>
+            </m.div>
 
             {/* Vision + Culture Split */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
-              <motion.div
+              <m.div
                 initial={prefersReduced ? false : { opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
@@ -157,9 +162,9 @@ export function AboutSection() {
                     Fearless student research culture.
                   </p>
                 </TiltCard>
-              </motion.div>
+              </m.div>
 
-              <motion.div
+              <m.div
                 initial={prefersReduced ? false : { opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
@@ -181,7 +186,7 @@ export function AboutSection() {
                   </div>
                   <AnimatedYear target={2022} />
                 </TiltCard>
-              </motion.div>
+              </m.div>
             </div>
           </div>
         </div>

@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'motion/react';
+import { m, useReducedMotion } from 'motion/react';
 import { ASSETS } from '../data/aisaData';
 import { ResilientImage } from './ResilientImage';
 
@@ -28,11 +28,11 @@ export function Footer({ onSocialClick }: FooterProps) {
   };
 
   return (
-    <footer className="bg-surface text-on-surface border-t border-outline pt-14 pb-10 overflow-hidden">
+    <footer className="cv-section bg-surface text-on-surface border-t border-outline pt-14 pb-10 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 flex flex-col gap-gutter-xl">
         {/* Top Asymmetrical Brand & Back-to-Top Row */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start pb-10 border-b border-outline">
-          <motion.div
+          <m.div
             initial={prefersReduced ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -40,7 +40,7 @@ export function Footer({ onSocialClick }: FooterProps) {
             className="lg:col-span-6 flex flex-col gap-gutter-md"
           >
             <div className="flex items-center gap-gutter-md">
-              <motion.div
+              <m.div
                 whileHover={prefersReduced ? undefined : { rotate: 14, scale: 1.06 }}
                 transition={{ type: 'spring', stiffness: 320, damping: 18 }}
               >
@@ -48,9 +48,11 @@ export function Footer({ onSocialClick }: FooterProps) {
                   src={ASSETS.logo}
                   alt="AISA MMIT Logo"
                   fallbackLabel="AISA"
+                  loading="lazy"
+                  decoding="async"
                   className="w-14 h-14 rounded-full object-contain bg-on-surface p-0.5 border border-outline shrink-0"
                 />
-              </motion.div>
+              </m.div>
               <span className="font-display text-display-md-mobile md:text-display-lg leading-none tracking-tighter">
                 AISA<span className="text-primary">.</span>
               </span>
@@ -63,10 +65,10 @@ export function Footer({ onSocialClick }: FooterProps) {
                 MMIT, Lohegaon • Pune • ESTD. 2022
               </p>
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Quick Navigation Links */}
-          <motion.div
+          <m.div
             initial={prefersReduced ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -91,10 +93,10 @@ export function Footer({ onSocialClick }: FooterProps) {
                 </span>
               </a>
             ))}
-          </motion.div>
+          </m.div>
 
           {/* Socials & Back to Top */}
-          <motion.div
+          <m.div
             initial={prefersReduced ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -112,7 +114,7 @@ export function Footer({ onSocialClick }: FooterProps) {
                 aisa.mmit@placeholder.edu
               </a>
               <div className="flex items-center gap-gutter-md pt-1">
-                <motion.button
+                <m.button
                   type="button"
                   whileHover={prefersReduced ? undefined : { y: -2 }}
                   whileTap={prefersReduced ? undefined : { scale: 0.95 }}
@@ -120,8 +122,8 @@ export function Footer({ onSocialClick }: FooterProps) {
                   className="font-label text-label-md text-primary hover:underline cursor-pointer"
                 >
                   Instagram
-                </motion.button>
-                <motion.button
+                </m.button>
+                <m.button
                   type="button"
                   whileHover={prefersReduced ? undefined : { y: -2 }}
                   whileTap={prefersReduced ? undefined : { scale: 0.95 }}
@@ -129,11 +131,11 @@ export function Footer({ onSocialClick }: FooterProps) {
                   className="font-label text-label-md text-secondary hover:underline cursor-pointer"
                 >
                   LinkedIn
-                </motion.button>
+                </m.button>
               </div>
             </div>
 
-            <motion.button
+            <m.button
               type="button"
               onClick={handleBackToTop}
               whileHover={prefersReduced ? undefined : { y: -3 }}
@@ -147,12 +149,12 @@ export function Footer({ onSocialClick }: FooterProps) {
               >
                 arrow_upward
               </span>
-            </motion.button>
-          </motion.div>
+            </m.button>
+          </m.div>
         </div>
 
         {/* Bottom Copyright Row */}
-        <motion.div
+        <m.div
           initial={prefersReduced ? false : { opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, amount: 0.4 }}
@@ -163,7 +165,7 @@ export function Footer({ onSocialClick }: FooterProps) {
             © 2026 Artificial Intelligence Students Association — MMIT, Lohegaon.
           </span>
           <span className="font-label text-label-sm text-secondary">STAY CURIOUS.</span>
-        </motion.div>
+        </m.div>
       </div>
     </footer>
   );
